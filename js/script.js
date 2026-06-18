@@ -1,16 +1,9 @@
-// =============================================
-// MODO OSCURO CON LOCALSTORAGE
-// Guardo la preferencia del usuario para que
-// se mantenga aunque cierre y vuelva a abrir
-// la página
-// =============================================
+// MODO OSCURO
+// Guardo la preferencia en localStorage para que se mantenga al recargar
 
-// Busco el botón de modo oscuro en el HTML
 const btnModoOscuro = document.getElementById('btnModoOscuro');
 
-// Cuando la página carga, reviso si el usuario
-// había activado el modo oscuro antes
-// localStorage.getItem devuelve null si no existe nada guardado
+// Reviso si el usuario ya había activado el modo oscuro antes
 const modoGuardado = localStorage.getItem('modoOscuro');
 
 if (modoGuardado === 'activado') {
@@ -18,46 +11,35 @@ if (modoGuardado === 'activado') {
   btnModoOscuro.textContent = '☀️ Modo claro';
 }
 
-// Cuando el usuario hace clic en el botón
 btnModoOscuro.addEventListener('click', function () {
 
-  // classList.toggle agrega la clase si no está, la quita si ya está
   document.body.classList.toggle('modo-oscuro');
 
-  // Reviso si el modo oscuro está activo ahora
   if (document.body.classList.contains('modo-oscuro')) {
-    localStorage.setItem('modoOscuro', 'activado'); // Guardo en localStorage
+    localStorage.setItem('modoOscuro', 'activado');
     btnModoOscuro.textContent = '☀️ Modo claro';
   } else {
-    localStorage.setItem('modoOscuro', 'desactivado'); // Actualizo en localStorage
+    localStorage.setItem('modoOscuro', 'desactivado');
     btnModoOscuro.textContent = '🌙 Modo oscuro';
   }
 });
 
 
-// =============================================
-// MENÚ HAMBURGUESA (para celular)
-// Muestra y oculta el menú cuando se hace
-// clic en el botón ☰
-// =============================================
+// MENÚ HAMBURGUESA
+// Muestra u oculta el menú en celular
 
 const btnMenu = document.getElementById('btnMenu');
 const navLista = document.querySelector('.nav-lista');
 
 btnMenu.addEventListener('click', function () {
-
-  // Agrego o quito la clase "abierto" de la lista del menú
-  // En el CSS definí que .nav-lista.abierto tiene display: flex
   navLista.classList.toggle('abierto');
 
-  // Cambio el aria-expanded para que los lectores de pantalla
-  // sepan si el menú está abierto o cerrado
+  // Actualizo aria-expanded para accesibilidad
   const estaAbierto = navLista.classList.contains('abierto');
   btnMenu.setAttribute('aria-expanded', estaAbierto);
 });
 
-// Si el usuario hace clic en un link del menú en celular,
-// el menú se cierra solo
+// Cierro el menú si el usuario hace clic en un link
 navLista.querySelectorAll('.nav-link').forEach(function (link) {
   link.addEventListener('click', function () {
     navLista.classList.remove('abierto');
@@ -66,46 +48,33 @@ navLista.querySelectorAll('.nav-link').forEach(function (link) {
 });
 
 
-// =============================================
 // FORMULARIO DE CONTACTO
-// Guardo el nombre con localStorage para que
-// no se pierda si el usuario cierra la página
-// =============================================
+// El nombre se guarda en localStorage para no perderlo
 
 const campoNombre = document.getElementById('nombre');
 const formContacto = document.getElementById('formContacto');
 const mensajeEnviado = document.getElementById('mensajeEnviado');
 
-// Cuando la página carga, reviso si hay un nombre guardado
-// y lo pongo en el campo automáticamente
+// Si hay un nombre guardado lo pongo en el campo
 const nombreGuardado = localStorage.getItem('nombreContacto');
 if (nombreGuardado) {
   campoNombre.value = nombreGuardado;
 }
 
-// Cada vez que el usuario escribe en el campo de nombre,
-// lo guardo en localStorage
+// Guardo el nombre cada vez que el usuario escribe
 campoNombre.addEventListener('input', function () {
   localStorage.setItem('nombreContacto', campoNombre.value);
 });
 
-// Cuando el usuario envía el formulario
 formContacto.addEventListener('submit', function (evento) {
+  evento.preventDefault(); // Evito que la página se recargue
 
-  // Evito que la página se recargue (comportamiento por defecto del form)
-  evento.preventDefault();
+  mensajeEnviado.removeAttribute('hidden'); // Muestro el mensaje de confirmación
 
-  // Muestro el mensaje de confirmación
-  // El atributo hidden lo oculta, quitarlo lo hace visible
-  mensajeEnviado.removeAttribute('hidden');
-
-  // Limpio el formulario después de enviarlo
   formContacto.reset();
-
-  // Borro el nombre guardado porque ya se envió
   localStorage.removeItem('nombreContacto');
 
-  // Después de 4 segundos escondo el mensaje de confirmación de nuevo
+  // Después de 4 segundos escondo el mensaje
   setTimeout(function () {
     mensajeEnviado.setAttribute('hidden', '');
   }, 4000);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Le digo al navegador que esto es HTML5 -->
+<!-- HTML5 -->
 <html lang="es">
 
 <head>
@@ -12,23 +12,18 @@
 
 <body>
 
-     <!-- Enlace para saltar la navegación — solo visible al navegar con Tab.
-     Permite a usuarios de teclado ir directo al contenido sin pasar por el menú -->
-    <a href="#inicio" class="saltar-contenido">Saltar al contenido principal</a>
+  <!-- Esto permite saltar el menú con Tab, lo vi en los requisitos de accesibilidad -->
+  <a href="#inicio" class="saltar-contenido">Saltar al contenido principal</a>
 
-  <!-- =========================================
-       MENÚ DE NAVEGACIÓN
-  ========================================= -->
+  <!-- NAVEGACIÓN -->
   <header class="header">
     <nav class="navbar" aria-label="Menú principal">
 
-      <!-- Logo que al hacer clic lleva al inicio -->
       <a href="#inicio" class="logo-link">
         <img src="assets/logo.png" alt="Logo de UNUK agencia de viajes" class="logo">
       </a>
 
-      <!-- Lista de enlaces del menú -->
-      <ul class="nav-lista"> 
+      <ul class="nav-lista">
         <li><a href="#inicio" class="nav-link">Inicio</a></li>
         <li><a href="#destinos" class="nav-link">Destinos</a></li>
         <li><a href="#galeria" class="nav-link">Galería</a></li>
@@ -36,30 +31,24 @@
         <li><a href="#contacto" class="nav-link">Contacto</a></li>
       </ul>
 
-    
-      <!-- Botón modo oscuro -->
+      <!-- Botón para cambiar el tema -->
       <button class="btn-modo-oscuro" id="btnModoOscuro" aria-label="Cambiar a modo oscuro">
         🌙 Modo oscuro
       </button>
 
-      <!-- Botón hamburguesa — solo aparece en celular, el CSS lo oculta en desktop -->
+      <!-- Solo aparece en mobile -->
       <button class="btn-menu" id="btnMenu" aria-label="Abrir menú de navegación" aria-expanded="false">
         ☰
       </button>
 
     </nav>
   </header>
-  
 
 
-  <!-- =========================================
-       CONTENIDO PRINCIPAL
-  ========================================= -->
+
   <main>
 
-    <!-- =========================================
-         HERO — La primera sección grande con el slogan
-    ========================================= -->
+    <!-- HERO - primera sección -->
     <section id="inicio" class="hero" aria-label="Bienvenida UNUK">
       <div class="hero-contenido">
         <h1 class="hero-titulo">Somos creadores de experiencias</h1>
@@ -67,22 +56,17 @@
           Descubrí Latinoamérica con nosotros. Viajes a Guatemala, Perú, México y Colombia
           diseñados para que cada momento cuente.
         </p>
-        <!-- Este botón lleva directo a la sección de destinos -->
         <a href="#destinos" class="btn-principal">Ver destinos</a>
       </div>
     </section>
 
 
-    <!-- =========================================
-         DESTINOS — Las 4 tarjetas de países
-         Uso CSS Grid para que queden en cuadrícula
-    ========================================= -->
+    <!-- DESTINOS - las 4 tarjetas, uso Grid acá -->
     <section id="destinos" class="seccion-destinos">
       <div class="contenedor">
         <h2 class="titulo-seccion">Nuestros destinos</h2>
         <p class="subtitulo-seccion">Elegí tu próxima aventura</p>
 
-        <!-- Cada tarjeta es un article porque es contenido independiente -->
         <div class="grid-destinos">
 
           <article class="tarjeta-destino">
@@ -126,20 +110,15 @@
     </section>
 
 
-    <!-- =========================================
-         ¿POR QUÉ NOSOTROS? — Las ventajas de UNUK
-         Uso Flexbox para acomodar los tres bloques en fila
-    ========================================= -->
+    <!-- POR QUÉ NOSOTROS - uso Flexbox para los 3 bloques -->
     <section id="nosotros" class="seccion-nosotros">
       <div class="contenedor">
         <h2 class="titulo-seccion">¿Por qué viajar con UNUK?</h2>
         <p class="subtitulo-seccion">Somos creadores de experiencias, no solo vendedores de tiquetes</p>
 
-        <!-- Estos tres divs los pongo en fila con Flexbox en el CSS -->
         <div class="flex-ventajas">
 
           <div class="ventaja">
-            <!-- role="img" y aria-label explican el ícono a lectores de pantalla -->
             <span class="icono-ventaja" role="img" aria-label="Ícono de corazón">❤️</span>
             <h3>Experiencias personalizadas</h3>
             <p>Cada viaje lo armamos según tus gustos, presupuesto y sueños. No hay dos viajes iguales.</p>
@@ -161,16 +140,12 @@
       </div>
     </section>
 
-<!-- =========================================
-         GALERÍA — Fotos de los destinos en cuadrícula
-         También uso CSS Grid aquí
-    ========================================= -->
+    <!-- GALERÍA - también con Grid -->
     <section id="galeria" class="seccion-galeria">
       <div class="contenedor">
         <h2 class="titulo-seccion">Galería de experiencias</h2>
         <p class="subtitulo-seccion">Momentos reales de nuestros viajeros</p>
 
-        <!-- Grid de fotos, en el CSS le digo cuántas columnas tiene -->
         <div class="grid-galeria">
           <img src="assets/gallery1.jpg" alt="Viajeros explorando ruinas mayas en Guatemala" class="foto-galeria">
           <img src="assets/gallery2.jpg" alt="Amanecer sobre Machu Picchu en Perú" class="foto-galeria">
@@ -181,36 +156,45 @@
     </section>
 
 
-    <!-- =========================================
-         VIDEO — Video promocional de UNUK
-         El atributo controls muestra los botones de play, volumen, etc.
-         El poster es la imagen que aparece antes de darle play
-    ========================================= -->
-    <section id="video" class="seccion-video" aria-label="Video promocional de UNUK">
+    <!-- VIDEOS - dos clips promocionales -->
+    <section id="video" class="seccion-video" aria-label="Videos promocionales de UNUK">
       <div class="contenedor">
         <h2 class="titulo-seccion">Viví la experiencia UNUK</h2>
         <p class="subtitulo-seccion">Así se vive un viaje con nosotros</p>
 
-        <div class="video-contenedor">
-          <video
-            controls
-            poster="assets/hero.jpg"
-            aria-label="Video promocional de UNUK mostrando destinos de viaje"
-            class="video-principal">
-            <source src="assets/video1.mp4" type="video/mp4">
-            <source src="assets/video2.mp4" type="video/mp4">
-            <!-- Este mensaje solo aparece si el navegador no soporta video HTML5 -->
-            Tu navegador no puede reproducir este video.
-          </video>
+        <div class="videos-grid">
+
+          <div class="video-item">
+            <p class="video-etiqueta">Nuestros destinos</p>
+            <!-- controls muestra los botones de play/pausa, poster es la imagen previa -->
+            <video
+              controls
+              poster="assets/hero.jpg"
+              aria-label="Video promocional de destinos UNUK"
+              class="video-principal">
+              <source src="assets/video1.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
+          </div>
+
+          <div class="video-item">
+            <p class="video-etiqueta">Detrás de escenas</p>
+            <video
+              controls
+              poster="assets/hero.jpg"
+              aria-label="Video detrás de escenas de UNUK"
+              class="video-principal">
+              <source src="assets/video2.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
+          </div>
+
         </div>
       </div>
     </section>
 
 
-    <!-- =========================================
-         CONTACTO — Formulario de consultas
-         El nombre se guarda en localStorage con script.js
-    ========================================= -->
+    <!-- CONTACTO - formulario, el nombre se guarda con localStorage -->
     <section id="contacto" class="seccion-contacto">
       <div class="contenedor">
         <h2 class="titulo-seccion">¡Hagamos tu viaje realidad!</h2>
@@ -228,7 +212,6 @@
               autocomplete="name"
               aria-describedby="nombre-ayuda"
               required>
-            <!-- aria-describedby conecta este texto de ayuda con el campo de arriba -->
             <span id="nombre-ayuda" class="ayuda-campo">
               Tu nombre se guarda automáticamente si cerrás la página.
             </span>
@@ -267,8 +250,7 @@
 
           <button type="submit" class="btn-principal">Enviar consulta</button>
 
-          <!-- Este párrafo aparece después de enviar, lo maneja script.js -->
-          <!-- El hidden lo oculta, el aria-live avisa al lector de pantalla cuando aparece -->
+          <!-- Aparece después de enviar el formulario -->
           <p class="mensaje-enviado" id="mensajeEnviado" aria-live="polite" hidden>
             ✅ ¡Tu mensaje fue enviado! Te contactamos pronto.
           </p>
@@ -280,17 +262,13 @@
   </main>
 
 
-  <!-- =========================================
-       FOOTER — Pie de página con redes sociales
-  ========================================= -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="contenedor">
 
-      <!-- Fila superior: logo y enlaces a redes -->
       <div class="footer-top">
         <img src="assets/logo.png" alt="Logo de UNUK agencia de viajes" class="footer-logo">
 
-        <!-- nav adentro del footer para las redes, tiene su propio aria-label -->
         <nav aria-label="Redes sociales de UNUK">
           <ul class="redes-lista">
             <li>

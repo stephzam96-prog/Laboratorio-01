@@ -1,20 +1,14 @@
-/* =============================================
-   RESET — Borro los estilos que el navegador
-   pone por defecto, para empezar desde cero
-============================================= */
+/* Reset básico para quitar estilos por defecto del navegador */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  /* box-sizing hace que el padding no agrande el tamaño del elemento */
 }
 
-/* Le digo que el scroll sea suave cuando hago clic en los links del menú */
 html {
   scroll-behavior: smooth;
 }
 
-/* Fuente general de toda la página */
 body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
@@ -23,59 +17,43 @@ body {
   background-color: var(--color-fondo);
 }
 
-/* Quito el subrayado de los enlaces y heredo el color del padre */
 a {
   text-decoration: none;
   color: inherit;
 }
 
-/* Las imágenes no se salen de su contenedor */
 img {
   max-width: 100%;
   display: block;
 }
 
-/* Quito el estilo de lista (los puntitos) de todos los ul */
 ul {
   list-style: none;
 }
 
 
-/* =============================================
-   VARIABLES DE COLOR
-   Las defino una vez acá y las reutilizo
-   en todo el CSS con var(--nombre)
-============================================= */
+/* Variables de color — las defino una vez y las uso en todo el CSS */
 :root {
-  /* Colores corporativos de UNUK — teal/verde azulado */
-  --color-primario: #0d9488;       /* teal principal */
-  --color-primario-oscuro: #0f766e; /* teal más oscuro para hover */
-  --color-primario-claro: #ccfbf1;  /* teal muy suave para fondos */
+  --color-primario: #0d9488;
+  --color-primario-oscuro: #0f766e;
+  --color-primario-claro: #ccfbf1;
 
-  /* Colores de texto */
-  --color-texto: #1a1a1a;          /* casi negro, más suave que #000 */
-  --color-texto-suave: #555555;    /* gris para textos secundarios */
-  --color-texto-claro: #ffffff;    /* blanco para texto sobre fondo oscuro */
+  --color-texto: #1a1a1a;
+  --color-texto-suave: #555555;
+  --color-texto-claro: #ffffff;
 
-  /* Colores de fondo */
   --color-fondo: #ffffff;
-  --color-fondo-gris: #f4f4f4;     /* gris muy claro para secciones alternadas */
+  --color-fondo-gris: #f4f4f4;
 
-  /* Bordes y sombras */
   --sombra-tarjeta: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --radio-borde: 8px;              /* para esquinas redondeadas */
+  --radio-borde: 8px;
 
-  /* Espaciados que voy a repetir mucho */
   --espaciado-seccion: 80px;
   --ancho-contenedor: 1100px;
 }
 
 
-/* =============================================
-   MODO OSCURO
-   Cuando el body tiene la clase "modo-oscuro"
-   (que la agrega script.js) cambian los colores
-============================================= */
+/* Modo oscuro — cambia las variables cuando el body tiene esta clase */
 body.modo-oscuro {
   --color-texto: #f0f0f0;
   --color-texto-suave: #bbbbbb;
@@ -84,10 +62,7 @@ body.modo-oscuro {
 }
 
 
-/* =============================================
-   CONTENEDOR — Limita el ancho del contenido
-   y lo centra en pantallas grandes
-============================================= */
+/* Contenedor para centrar el contenido y limitar el ancho */
 .contenedor {
   max-width: var(--ancho-contenedor);
   margin: 0 auto;
@@ -95,10 +70,7 @@ body.modo-oscuro {
 }
 
 
-/* =============================================
-   TÍTULOS DE SECCIÓN — Estilo compartido
-   para los h2 que aparecen en cada sección
-============================================= */
+/* Títulos compartidos entre secciones */
 .titulo-seccion {
   font-size: 2rem;
   color: var(--color-primario);
@@ -113,38 +85,33 @@ body.modo-oscuro {
   margin-bottom: 40px;
 }
 
-/* =============================================
-   NAVBAR — Barra de navegación
-   Uso Flexbox para poner el logo, los links
-   y el botón en fila y bien distribuidos
-============================================= */
+/* NAVBAR */
 .header {
   background-color: var(--color-fondo);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  position: sticky;   /* Se queda fija arriba mientras scrolleás */
+  position: sticky;
   top: 0;
-  z-index: 100;       /* Que quede por encima del resto del contenido */
+  z-index: 100;
 }
 
+/* Uso Flexbox para alinear logo, links y botón en fila */
 .navbar {
-  display: flex;                  /* Activo Flexbox */
-  align-items: center;            /* Alinea todo verticalmente al centro */
-  justify-content: space-between; /* Logo a la izquierda, links en medio, botón a la derecha */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   max-width: var(--ancho-contenedor);
   margin: 0 auto;
   padding: 16px 20px;
 }
 
-/* El logo no crece ni se encoge, mantiene su tamaño */
 .logo {
   height: 50px;
   width: auto;
 }
 
-/* La lista de links también es Flexbox para ponerlos en fila */
 .nav-lista {
   display: flex;
-  gap: 32px;   /* Espacio entre cada link */
+  gap: 32px;
 }
 
 .nav-link {
@@ -152,25 +119,21 @@ body.modo-oscuro {
   font-weight: 600;
   font-size: 0.95rem;
   padding: 4px 0;
-  /* La línea de abajo aparece en hover, empieza con ancho 0 */
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s, color 0.2s;
 }
 
-/* Cuando pasás el mouse por un link aparece la línea teal abajo */
 .nav-link:hover {
   color: var(--color-primario);
   border-bottom-color: var(--color-primario);
 }
 
-/* Indicador de foco para navegación con teclado — requerido por WCAG */
 .nav-link:focus {
   outline: 2px solid var(--color-primario);
   outline-offset: 4px;
   border-radius: 2px;
 }
 
-/* Botón de modo oscuro */
 .btn-modo-oscuro {
   background-color: var(--color-primario);
   color: var(--color-texto-claro);
@@ -181,7 +144,7 @@ body.modo-oscuro {
   font-size: 0.85rem;
   font-weight: 600;
   transition: background-color 0.2s;
-  white-space: nowrap;   /* Que no parta el texto en dos líneas */
+  white-space: nowrap;
 }
 
 .btn-modo-oscuro:hover {
@@ -193,43 +156,30 @@ body.modo-oscuro {
   outline-offset: 4px;
 }
 
-/* =============================================
-   HERO — La sección grande del inicio
-   La imagen de fondo ocupa toda la pantalla
-   y encima va el texto con el slogan
-============================================= */
+/* HERO - sección principal con imagen de fondo */
 .hero {
-  /* La imagen de fondo. Como styles.css está en la carpeta css/,
-     tengo que subir un nivel con ../ para llegar a assets/ */
   background-image: url('../assets/hero.jpg');
-  background-size: cover;      /* La imagen cubre todo el espacio sin distorsionarse */
-  background-position: center; /* La parte central de la foto siempre se ve */
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
-
-  /* Que ocupe toda la altura de la pantalla */
   min-height: 100vh;
-
-  /* Flexbox para centrar el contenido dentro del hero */
   display: flex;
   align-items: center;
   justify-content: center;
-
-  /* Oscurezco la imagen de fondo para que el texto blanco se lea bien */
-  /* Esto es como poner un vidrio oscuro encima de la foto */
   position: relative;
 }
 
-/* El overlay oscuro — va entre la imagen y el texto */
+/* Overlay oscuro encima de la imagen para que el texto se lea */
 .hero::before {
-  content: '';                /* Necesario para que el pseudo-elemento exista */
+  content: '';
   position: absolute;
-  inset: 0;                   /* Equivale a top/right/bottom/left: 0 */
-  background-color: rgba(0, 0, 0, 0.45); /* Negro con 45% de opacidad */
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
 }
 
-/* El contenido del hero (texto y botón) va encima del overlay */
+/* El texto va por encima del overlay */
 .hero-contenido {
-  position: relative;         /* Así queda por encima del ::before */
+  position: relative;
   text-align: center;
   color: var(--color-texto-claro);
   max-width: 700px;
@@ -241,7 +191,6 @@ body.modo-oscuro {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 20px;
-  /* Sombra en el texto para que se lea incluso sobre fotos claras */
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -252,7 +201,6 @@ body.modo-oscuro {
   color: rgba(255, 255, 255, 0.9);
 }
 
-/* Botón principal — lo defino acá y lo reutilizo en otras secciones */
 .btn-principal {
   display: inline-block;
   background-color: var(--color-primario);
@@ -266,7 +214,7 @@ body.modo-oscuro {
 
 .btn-principal:hover {
   background-color: var(--color-primario-oscuro);
-  transform: translateY(-2px); /* Sube un poquito al hacer hover */
+  transform: translateY(-2px);
 }
 
 .btn-principal:focus {
@@ -274,50 +222,37 @@ body.modo-oscuro {
   outline-offset: 4px;
 }
 
-/* =============================================
-   DESTINOS — Sección de los 4 países
-   Las tarjetas las acomodo en cuadrícula
-   usando CSS Grid
-============================================= */
+/* DESTINOS - Grid de 4 tarjetas */
 .seccion-destinos {
   padding: var(--espaciado-seccion) 0;
   background-color: var(--color-fondo-gris);
 }
 
-/* El grid — en pantallas grandes pone 4 columnas,
-   una por cada destino */
 .grid-destinos {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  /* 1fr significa "una fracción del espacio disponible"
-     entonces las 4 columnas tienen el mismo ancho */
   gap: 24px;
 }
 
-/* Cada tarjeta de destino */
 .tarjeta-destino {
   background-color: var(--color-fondo);
   border-radius: var(--radio-borde);
   box-shadow: var(--sombra-tarjeta);
-  overflow: hidden; /* Para que la imagen respete las esquinas redondeadas */
+  overflow: hidden;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Al pasar el mouse la tarjeta sube un poco */
 .tarjeta-destino:hover {
   transform: translateY(-6px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* La imagen ocupa todo el ancho de la tarjeta y tiene altura fija
-   para que todas queden parejas aunque las fotos sean distintas */
 .tarjeta-img {
   width: 100%;
   height: 200px;
-  object-fit: cover; /* Recorta la imagen para que llene el espacio sin distorsionarse */
+  object-fit: cover;
 }
 
-/* El texto dentro de la tarjeta */
 .tarjeta-info {
   padding: 20px;
 }
@@ -335,7 +270,6 @@ body.modo-oscuro {
   line-height: 1.6;
 }
 
-/* Botón de cada tarjeta */
 .btn-tarjeta {
   display: inline-block;
   background-color: var(--color-primario);
@@ -356,93 +290,90 @@ body.modo-oscuro {
   outline-offset: 4px;
 }
 
-/* =============================================
-   GALERÍA — Cuadrícula de fotos
-   También uso CSS Grid pero con un diseño
-   más variado que el de los destinos
-============================================= */
+/* GALERÍA - Grid de fotos */
 .seccion-galeria {
   padding: var(--espaciado-seccion) 0;
   background-color: var(--color-fondo);
 }
 
-/* Grid de 4 columnas, las fotos se acomodan solas */
 .grid-galeria {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
-/* Cada foto de la galería */
 .foto-galeria {
   width: 100%;
   height: 260px;
-  object-fit: cover;       /* Recorta sin distorsionar */
+  object-fit: cover;
   border-radius: var(--radio-borde);
   cursor: pointer;
   transition: transform 0.2s, opacity 0.2s;
 }
 
-/* Al pasar el mouse la foto se agranda un poco y se aclara */
 .foto-galeria:hover {
   transform: scale(1.03);
   opacity: 0.9;
 }
 
-/* La primera foto ocupa dos columnas — da variedad visual */
+/* La primera foto ocupa dos columnas para darle variedad al diseño */
 .foto-galeria:first-child {
   grid-column: span 2;
 }
 
-/* =============================================
-   VIDEO — Sección del video promocional
-   Limito el ancho para que no quede gigante
-   en pantallas grandes
-============================================= */
+/* VIDEO */
 .seccion-video {
   padding: var(--espaciado-seccion) 0;
   background-color: var(--color-fondo-gris);
 }
 
-.video-contenedor {
-  /* Flexbox para centrar el video horizontalmente */
+/* Grid de dos columnas para mostrar ambos videos */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.video-item {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-etiqueta {
+  font-weight: 600;
+  color: var(--color-primario);
+  text-align: center;
+  font-size: 0.95rem;
 }
 
 .video-principal {
   width: 100%;
-  max-width: 800px;       /* En pantallas grandes no se estira más de esto */
   border-radius: var(--radio-borde);
   box-shadow: var(--sombra-tarjeta);
 }
 
 
-/* =============================================
-   ¿POR QUÉ NOSOTROS? — Las tres ventajas
-   Uso Flexbox para poner los bloques en fila
-============================================= */
+/* POR QUÉ NOSOTROS - Flexbox para los tres bloques */
 .seccion-nosotros {
   padding: var(--espaciado-seccion) 0;
   background-color: var(--color-fondo);
 }
 
-/* Los tres bloques en fila con Flexbox */
 .flex-ventajas {
   display: flex;
   gap: 32px;
   justify-content: center;
 }
 
-/* Cada bloque de ventaja */
 .ventaja {
-  flex: 1;                /* Los tres bloques se reparten el espacio por igual */
+  flex: 1;
   max-width: 320px;
   text-align: center;
   padding: 36px 24px;
   background-color: var(--color-fondo-gris);
   border-radius: var(--radio-borde);
-  border-top: 4px solid var(--color-primario); /* Línea teal arriba de cada bloque */
+  border-top: 4px solid var(--color-primario);
   transition: transform 0.2s;
 }
 
@@ -450,7 +381,6 @@ body.modo-oscuro {
   transform: translateY(-4px);
 }
 
-/* El ícono emoji grande */
 .icono-ventaja {
   font-size: 2.5rem;
   display: block;
@@ -469,11 +399,7 @@ body.modo-oscuro {
   line-height: 1.6;
 }
 
-/* =============================================
-   CONTACTO — Formulario de consultas
-   Centrado y con ancho máximo para que no
-   se estire demasiado en pantallas grandes
-============================================= */
+/* CONTACTO */
 .seccion-contacto {
   padding: var(--espaciado-seccion) 0;
   background-color: var(--color-primario-claro);
@@ -481,13 +407,12 @@ body.modo-oscuro {
 
 .formulario {
   max-width: 600px;
-  margin: 0 auto; /* Centra el formulario */
+  margin: 0 auto;
 }
 
-/* Cada campo del formulario (label + input juntos) */
 .campo-form {
   display: flex;
-  flex-direction: column; /* El label arriba, el input abajo */
+  flex-direction: column;
   gap: 6px;
   margin-bottom: 20px;
 }
@@ -498,7 +423,6 @@ body.modo-oscuro {
   color: var(--color-texto);
 }
 
-/* Estilos compartidos para input, select y textarea */
 .campo-form input,
 .campo-form select,
 .campo-form textarea {
@@ -506,13 +430,13 @@ body.modo-oscuro {
   border: 2px solid #cccccc;
   border-radius: var(--radio-borde);
   font-size: 0.95rem;
-  font-family: inherit; /* Hereda la fuente del body */
+  font-family: inherit;
   color: var(--color-texto);
   background-color: var(--color-fondo);
   transition: border-color 0.2s;
 }
 
-/* Cuando el usuario hace clic en un campo, el borde se vuelve teal */
+/* Borde teal cuando el campo está activo */
 .campo-form input:focus,
 .campo-form select:focus,
 .campo-form textarea:focus {
@@ -521,16 +445,14 @@ body.modo-oscuro {
 }
 
 .campo-form textarea {
-  resize: vertical; /* Solo se puede agrandar hacia abajo, no hacia los lados */
+  resize: vertical;
 }
 
-/* Texto de ayuda debajo del campo de nombre */
 .ayuda-campo {
   font-size: 0.8rem;
   color: var(--color-texto-suave);
 }
 
-/* Mensaje de confirmación que aparece al enviar */
 .mensaje-enviado {
   margin-top: 16px;
   padding: 12px;
@@ -542,16 +464,13 @@ body.modo-oscuro {
 }
 
 
-/* =============================================
-   FOOTER — Pie de página
-============================================= */
+/* FOOTER */
 .footer {
   background-color: var(--color-primario-oscuro);
   color: var(--color-texto-claro);
   padding: 48px 0 24px;
 }
 
-/* Fila superior: logo a la izquierda, redes a la derecha */
 .footer-top {
   display: flex;
   align-items: center;
@@ -564,7 +483,6 @@ body.modo-oscuro {
   width: auto;
 }
 
-/* Links de redes sociales en fila */
 .redes-lista {
   display: flex;
   gap: 24px;
@@ -588,7 +506,6 @@ body.modo-oscuro {
   border-radius: 2px;
 }
 
-/* Línea de copyright al fondo */
 .footer-copy {
   text-align: center;
   font-size: 0.8rem;
@@ -597,47 +514,32 @@ body.modo-oscuro {
   padding-top: 20px;
 }
 
-/* =============================================
-   MEDIA QUERIES — Diseño responsivo
-   Adapto la página para tablet y celular.
-   Los estilos de arriba son para pantallas
-   grandes, acá los voy achicando.
-============================================= */
+/* MEDIA QUERIES - diseño responsivo */
 
-
-/* =============================================
-   TABLET — Pantallas menores a 900px
-   Las grillas pasan de 4 columnas a 2
-============================================= */
+/* Tablet */
 @media (max-width: 900px) {
 
-  /* El menú se achica un poco */
   .nav-lista {
     gap: 16px;
   }
 
-  /* Hero: el título no tan grande */
   .hero-titulo {
     font-size: 2.2rem;
   }
 
-  /* Destinos: de 4 columnas pasa a 2 */
   .grid-destinos {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Galería: de 4 columnas pasa a 2 */
   .grid-galeria {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* La primera foto ya no ocupa 2 columnas,
-     en tablet todas quedan del mismo tamaño */
+  /* En tablet todas las fotos del mismo tamaño */
   .foto-galeria:first-child {
     grid-column: span 1;
   }
 
-  /* Ventajas: de fila pasan a columna */
   .flex-ventajas {
     flex-direction: column;
     align-items: center;
@@ -647,22 +549,23 @@ body.modo-oscuro {
     max-width: 100%;
     width: 100%;
   }
+
+  /* Los videos se apilan en tablet */
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 
-/* =============================================
-   CELULAR — Pantallas menores a 600px
-   Todo pasa a una sola columna
-============================================= */
+/* Celular */
 @media (max-width: 600px) {
 
-  /* Navbar: oculto los links y muestro solo logo y botón modo oscuro
-     El menú hamburguesa lo activa script.js en el siguiente step */
+  /* Oculto el menú normal, lo muestra el botón hamburguesa */
   .nav-lista {
-    display: none;        /* Se oculta en celular */
+    display: none;
     flex-direction: column;
     position: absolute;
-    top: 70px;            /* Justo debajo del header */
+    top: 70px;
     left: 0;
     right: 0;
     background-color: var(--color-fondo);
@@ -672,12 +575,11 @@ body.modo-oscuro {
     z-index: 99;
   }
 
-  /* Cuando script.js le agrega la clase "abierto", el menú aparece */
+  /* script.js agrega esta clase cuando se abre el menú */
   .nav-lista.abierto {
     display: flex;
   }
 
-  /* Muestro el botón hamburguesa solo en celular */
   .btn-menu {
     display: block;
     background: none;
@@ -688,9 +590,6 @@ body.modo-oscuro {
     padding: 4px;
   }
 
-  /* En pantallas grandes el botón hamburguesa no existe */
-  /* (lo pongo acá arriba en el :root también) */
-
   .hero-titulo {
     font-size: 1.7rem;
   }
@@ -699,12 +598,10 @@ body.modo-oscuro {
     font-size: 0.95rem;
   }
 
-  /* Destinos: 1 sola columna */
   .grid-destinos {
     grid-template-columns: 1fr;
   }
 
-  /* Galería: 1 sola columna */
   .grid-galeria {
     grid-template-columns: 1fr;
   }
@@ -713,7 +610,6 @@ body.modo-oscuro {
     height: 220px;
   }
 
-  /* Footer: logo y redes se apilan */
   .footer-top {
     flex-direction: column;
     gap: 20px;
@@ -726,24 +622,17 @@ body.modo-oscuro {
 }
 
 
-/* =============================================
-   DETALLE EXTRA — El botón hamburguesa está
-   oculto por defecto en pantallas grandes
-============================================= */
+/* Botón hamburguesa oculto por defecto en desktop */
 .btn-menu {
   display: none;
 }
 
-/* =============================================
-   ACCESIBILIDAD — Ajustes finales WCAG 2.1
-============================================= */
+/* ACCESIBILIDAD */
 
-/* Enlace para saltar el menú con teclado.
-   Está oculto visualmente pero aparece cuando
-   el usuario llega a él con la tecla Tab */
+/* Link para saltar el menú con teclado */
 .saltar-contenido {
   position: absolute;
-  top: -100px;           /* Escondido fuera de la pantalla */
+  top: -100px;
   left: 0;
   background-color: var(--color-primario);
   color: var(--color-texto-claro);
@@ -753,19 +642,15 @@ body.modo-oscuro {
   transition: top 0.2s;
 }
 
-/* Cuando el usuario llega con Tab, aparece arriba */
 .saltar-contenido:focus {
   top: 0;
 }
 
-/* Focus visible en el botón de enviar del formulario */
 .btn-principal[type="submit"]:focus {
   outline: 2px solid var(--color-primario-oscuro);
   outline-offset: 4px;
 }
 
-/* Me aseguro que todos los inputs muestren foco visible
-   por si algún navegador lo quita por defecto */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -774,8 +659,6 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Las tarjetas de destino también son navegables con Tab
-   por los botones que tienen adentro — les agrego foco visible */
 .btn-tarjeta:focus {
   outline: 2px solid var(--color-primario-oscuro);
   outline-offset: 4px;
