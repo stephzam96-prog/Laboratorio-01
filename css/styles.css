@@ -34,9 +34,9 @@ ul {
 
 /* Variables de color — las defino una vez y las uso en todo el CSS */
 :root {
-  --color-primario: #0d9488;
+  --color-primario: #28635e;
   --color-primario-oscuro: #0f766e;
-  --color-primario-claro: #ccfbf1;
+  --color-primario-claro: #4a8679;
 
   --color-texto: #1a1a1a;
   --color-texto-suave: #555555;
@@ -164,8 +164,9 @@ body.modo-oscuro {
   background-repeat: no-repeat;
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-bottom: 80px;
   position: relative;
 }
 
@@ -174,7 +175,7 @@ body.modo-oscuro {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: rgba(0, 0, 0, 0.25);
 }
 
 /* El texto va por encima del overlay */
@@ -403,6 +404,19 @@ body.modo-oscuro {
 .seccion-contacto {
   padding: var(--espaciado-seccion) 0;
   background-color: var(--color-primario-claro);
+}
+
+/* El fondo es oscuro, así que sobreescribo los colores de texto solo acá */
+.seccion-contacto .titulo-seccion {
+  color: #ffffff;
+}
+
+.seccion-contacto .subtitulo-seccion {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.seccion-contacto .campo-form label {
+  color: #ffffff;
 }
 
 .formulario {
